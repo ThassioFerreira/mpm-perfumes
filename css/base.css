@@ -1,0 +1,269 @@
+/* ==========================================================================
+   MPN Perfumes — Base, Reset, Tipografia e Sistema de Botões
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-900);
+  background-color: var(--ivory-50);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+/* Tipografia Editorial */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-700);
+}
+
+.eyebrow--light {
+  color: var(--gold-400);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink-900);
+  margin-top: 0.6rem;
+}
+
+.section-title--light {
+  color: var(--text-light);
+}
+
+.section-subtitle {
+  max-width: 520px;
+  font-size: 0.96rem;
+  color: var(--ink-600);
+  line-height: 1.65;
+}
+
+.section-subtitle--light {
+  color: var(--text-light-muted);
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.75rem 1.45rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition:
+    background-color var(--t-fast) var(--ease-luxury),
+    color var(--t-fast) var(--ease-luxury),
+    border-color var(--t-fast) var(--ease-luxury),
+    transform var(--t-fast) var(--ease-luxury),
+    box-shadow var(--t-fast) var(--ease-luxury);
+  white-space: nowrap;
+}
+
+.btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-gold {
+  background-color: var(--gold-500);
+  color: var(--noir-950);
+  border: 1px solid var(--gold-500);
+}
+
+.btn-gold:hover {
+  background-color: var(--gold-400);
+  border-color: var(--gold-400);
+  box-shadow: 0 10px 24px rgba(201, 164, 92, 0.28);
+}
+
+.btn-dark {
+  background-color: var(--noir-900);
+  color: var(--text-light);
+  border: 1px solid var(--noir-900);
+}
+
+.btn-dark:hover {
+  background-color: var(--noir-800);
+  border-color: var(--gold-500);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: var(--text-light);
+  border: 1px solid rgba(247, 243, 236, 0.28);
+}
+
+.btn-outline-light:hover {
+  border-color: var(--gold-400);
+  color: var(--gold-400);
+  background-color: rgba(201, 164, 92, 0.08);
+}
+
+.btn-outline-dark {
+  background-color: transparent;
+  color: var(--ink-900);
+  border: 1px solid var(--light-border-strong);
+}
+
+.btn-outline-dark:hover {
+  border-color: var(--ink-900);
+  background-color: var(--ivory-100);
+}
+
+.btn-whatsapp {
+  background-color: var(--wa-green);
+  color: #FFFFFF;
+  border: 1px solid var(--wa-green);
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--wa-green-hover);
+  border-color: var(--wa-green-hover);
+  box-shadow: 0 10px 24px rgba(30, 138, 76, 0.25);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Animação suave de entrada de cards */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeUp 320ms var(--ease-luxury) both;
+}

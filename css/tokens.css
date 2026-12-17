@@ -1,0 +1,74 @@
+/* ==========================================================================
+   MPN Perfumes — Design Tokens (Híbrido Luxo)
+   Paleta Obsidian & Champagne Gold + Vitrine Marfim Claro
+   ========================================================================== */
+
+:root {
+  /* Superfícies escuras (Header, Hero, Essência, Footer) */
+  --noir-950: #0B0A09;
+  --noir-900: #141210;
+  --noir-800: #1E1B18;
+  --noir-700: #2A2520;
+  --noir-border: rgba(201, 164, 92, 0.22);
+  --noir-border-strong: rgba(201, 164, 92, 0.45);
+
+  /* Superfícies claras (Vitrine, Cards, Modais) */
+  --ivory-50: #FAF8F4;
+  --ivory-100: #F3EFE7;
+  --ivory-200: #E8E1D5;
+  --surface-white: #FFFFFF;
+
+  /* Textos sobre escuro */
+  --text-light: #F7F3EC;
+  --text-light-muted: #C2B8AA;
+  --text-light-subtle: #968D80;
+
+  /* Textos sobre claro */
+  --ink-900: #161412;
+  --ink-700: #38332E;
+  --ink-600: #5C554C;
+  --ink-400: #8B8276;
+  --light-border: rgba(22, 20, 18, 0.09);
+  --light-border-strong: rgba(22, 20, 18, 0.18);
+
+  /* Acento Dourado Champagne */
+  --gold-500: #C9A45C;
+  --gold-400: #DFBE78;
+  --gold-300: #EED7A1;
+  --gold-700: #936E2A;
+  --gold-800: #73541C;
+  --gold-tint: rgba(201, 164, 92, 0.12);
+  --gold-tint-strong: rgba(201, 164, 92, 0.22);
+
+  /* WhatsApp */
+  --wa-green: #1E8A4C;
+  --wa-green-hover: #166E3B;
+
+  /* Tipografia */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout e Espaçamentos */
+  --header-height: 76px;
+  --container-max: 1240px;
+  --section-py: clamp(4rem, 7vw, 6.25rem);
+
+  /* Raios */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Sombras editoriais */
+  --shadow-card: 0 4px 20px rgba(18, 15, 11, 0.045);
+  --shadow-card-hover: 0 18px 38px rgba(18, 15, 11, 0.1);
+  --shadow-modal: 0 28px 70px rgba(7, 6, 5, 0.45);
+  --shadow-drawer: -12px 0 44px rgba(7, 6, 5, 0.35);
+
+  /* Transições */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+  --t-base: 280ms;
+  --t-slow: 420ms;
+}

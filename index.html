@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPN Perfumes — Perfumaria Artesanal &amp; Fragrâncias Inspiradas</title>
+  <meta name="description" content="Explore o catálogo completo da MPN Perfumes (Marcelo Pereira Nunes Perfumes): mais de 70 fragrâncias inspiradas nacionais e importadas, difusores de ambiente e sabonetes líquidos artesanais. Monte sua lista e consulte valores pelo WhatsApp.">
+  <meta property="og:title" content="MPN Perfumes — Perfumaria Artesanal &amp; Fragrâncias Inspiradas">
+  <meta property="og:description" content="Descubra fragrâncias marcantes masculinas, femininas, unissex, difusores e sabonetes líquidos. Monte sua lista de interesse e consulte direto no WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <button type="button" class="mobile-menu-btn" id="openMobileMenuBtn" aria-label="Abrir menu de navegação" aria-controls="mobileDrawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
+      <a href="#topo" class="brand-mark" aria-label="MPN Perfumes - Início">
+        <svg class="brand-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" stroke="#C9A45C" stroke-width="1.6"/>
+          <circle cx="32" cy="32" r="24.5" stroke="#C9A45C" stroke-opacity="0.3" stroke-width="0.9"/>
+          <text x="32" y="39" text-anchor="middle" fill="#DFBE78" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-style="italic" letter-spacing="1">mpn</text>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">MPN Perfumes</span>
+          <span class="brand-sub">Marcelo Pereira Nunes</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#topo" class="nav-link">Início</a>
+        <a href="#destaques" class="nav-link">Destaques</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-haspopup="true">
+            <span>Perfumes</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5"/>
+            </svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <button type="button" class="nav-dropdown-item" data-jump-category="masculino" role="menuitem">
+              <span>Masculinos</span><span id="navCountMasc">41</span>
+            </button>
+            <button type="button" class="nav-dropdown-item" data-jump-category="feminino" role="menuitem">
+              <span>Femininos</span><span id="navCountFem">32</span>
+            </button>
+            <button type="button" class="nav-dropdown-item" data-jump-category="unissex" role="menuitem">
+              <span>Unissex</span><span id="navCountUni">3</span>
+            </button>
+            <button type="button" class="nav-dropdown-item" data-jump-category="perfume" role="menuitem">
+              <span>Todos os Perfumes</span><span id="navCountPerf">73</span>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="nav-link" data-jump-category="difusor">Difusores</button>
+        <button type="button" class="nav-link" data-jump-category="sabonete">Sabonete Líquido</button>
+        <a href="#essencia" class="nav-link">Como Comprar</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-icon-btn" id="focusSearchBtn" aria-label="Buscar fragrância no catálogo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <span class="btn-label">Buscar</span>
+        </button>
+
+        <button type="button" class="header-icon-btn" id="openBagBtn" aria-label="Abrir lista de consulta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l-1 12H7L6 8z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="btn-label">Minha Lista</span>
+          <span class="bag-count is-empty" id="headerBagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO EDITORIAL -->
+    <section class="hero" aria-label="Apresentação MPN Perfumes">
+      <div class="hero-media">
+        <img src="assets/editorial/hero-perfume.png" alt="Frasco lapidado de perfume com essência âmbar dourada sobre mármore escuro">
+      </div>
+
+      <div class="container hero-content">
+        <span class="hero-kicker">Perfumes Inspirados • Nacionais &amp; Importados</span>
+        <h1 class="hero-title">
+          Sua assinatura olfativa, <em>artesanal</em> e inesquecível.
+        </h1>
+        <p class="hero-lead">
+          Descubra criações inspiradas nos maiores ícones da perfumaria mundial. Escolha suas fragrâncias preferidas, explore as famílias olfativas e envie sua lista direto para atendimento personalizado no WhatsApp.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn btn-gold">
+            <span>Explorar Catálogo Completo</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10h12M11 5l5 5-5 5"/>
+            </svg>
+          </a>
+          <a href="#" id="heroWhatsappCta" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+            <span>Falar com Consultor</span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <div>
+            <div class="hero-stat-value" id="statPerfumes">73</div>
+            <div class="hero-stat-label">Fragrâncias inspiradas</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">100 ml</div>
+            <div class="hero-stat-label">Apresentação artesanal</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">Casa &amp; Banho</div>
+            <div class="hero-stat-label">Difusores e sabonetes</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA DE DIFERENCIAIS -->
+    <section class="trust-strip" aria-label="Diferenciais MPN Perfumes">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          </span>
+          <div>
+            <div class="trust-title">Referências Consagradas</div>
+            <div class="trust-desc">Clássicos importados e sucessos atuais</div>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6M10 3v4l-4.5 7.5A4 4 0 0 0 8.9 20h6.2a4 4 0 0 0 3.4-5.5L14 7V3"/></svg>
+          </span>
+          <div>
+            <div class="trust-title">Produção Artesanal</div>
+            <div class="trust-desc">Cuidado em cada detalhe da essência</div>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </span>
+          <div>
+            <div class="trust-title">Consultoria Direta</div>
+            <div class="trust-desc">Tire dúvidas e peça valores no WhatsApp</div>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/><path d="M9 21v-6h6v6"/></svg>
+          </span>
+          <div>
+            <div class="trust-title">Perfumaria para o Lar</div>
+            <div class="trust-desc">Difusores e sabonetes líquidos exclusivos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTAQUES CURADOS -->
+    <section class="section-ivory" id="destaques">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Curadoria MPN</span>
+            <h2 class="section-title">Escolhas em Destaque</h2>
+          </div>
+
+          <div class="highlight-tabs" role="tablist" aria-label="Categorias de destaque">
+            <button type="button" class="highlight-tab is-active" role="tab" aria-selected="true" data-highlight-tab="bestSellers">Mais Vendidos</button>
+            <button type="button" class="highlight-tab" role="tab" aria-selected="false" data-highlight-tab="newArrivals">Novidades</button>
+            <button type="button" class="highlight-tab" role="tab" aria-selected="false" data-highlight-tab="recommended">Você Vai Gostar</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="highlightsGrid"></div>
+      </div>
+    </section>
+
+    <!-- UNIVERSOS / CATEGORIAS -->
+    <section class="section-sand" id="categorias">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Coleções</span>
+            <h2 class="section-title">Nossos Universos Olfativos</h2>
+          </div>
+          <p class="section-subtitle">
+            Além dos perfumes inspirados de 100 ml, leve a identidade olfativa MPN para sua casa e para o seu ritual de banho.
+          </p>
+        </div>
+
+        <div class="universes-grid">
+          <button type="button" class="universe-card" data-jump-category="perfume">
+            <div class="universe-media universe-media--contain">
+              <img src="assets/perfumes/sauvage.png" alt="Perfumes Masculinos, Femininos e Unissex MPN" loading="lazy">
+            </div>
+            <div class="universe-body">
+              <span class="universe-count" id="universePerfCount">73 fragrâncias</span>
+              <h3 class="universe-title">Perfumes Inspirados</h3>
+              <p class="universe-desc">Masculinos, femininos e unissex inspirados nas casas mais desejadas da perfumaria.</p>
+              <span class="universe-cta">
+                <span>Explorar perfumes</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="universe-card" data-jump-category="difusor">
+            <div class="universe-media">
+              <img src="assets/editorial/difusor-luxo.png" alt="Difusor de Ambiente em vidro âmbar com varetas" loading="lazy">
+            </div>
+            <div class="universe-body">
+              <span class="universe-count" id="universeDifCount">9 aromas</span>
+              <h3 class="universe-title">Difusores de Ambiente</h3>
+              <p class="universe-desc">Aromas contínuos de Bamboo, Lavanda, Sândalo, Capim Limão e mais para sua casa.</p>
+              <span class="universe-cta">
+                <span>Ver difusores</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="universe-card" data-jump-category="sabonete">
+            <div class="universe-media">
+              <img src="assets/editorial/sabonete-luxo.png" alt="Sabonete Líquido artesanal em frasco sofisticado" loading="lazy">
+            </div>
+            <div class="universe-body">
+              <span class="universe-count" id="universeSabCount">4 fragrâncias</span>
+              <h3 class="universe-title">Sabonetes Líquidos</h3>
+              <p class="universe-desc">Textura cremosa e perfumação prolongada inspirada em fragrâncias icônicas.</p>
+              <span class="universe-cta">
+                <span>Ver sabonetes</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO COMPLETO -->
+    <section class="section-ivory" id="catalogo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Catálogo Completo</span>
+            <h2 class="section-title">Encontre sua Próxima Fragrância</h2>
+          </div>
+          <p class="section-subtitle">
+            Filtre por gênero, família olfativa ou nome de referência, veja detalhes completos e monte sua lista de consulta.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="catalog-top-row">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.5-3.5"/>
+              </svg>
+              <input type="search" id="catalogSearchInput" placeholder="Buscar por perfume, marca ou nota (ex: Sauvage, Baunilha, Dior, Creed...)" aria-label="Buscar no catálogo">
+              <button type="button" class="search-clear" id="clearSearchBtn" hidden aria-label="Limpar busca">✕</button>
+            </div>
+
+            <select id="brandFilterSelect" class="select-control" aria-label="Filtrar por marca de referência">
+              <option value="todas">Todas as marcas</option>
+            </select>
+
+            <select id="sortSelect" class="select-control" aria-label="Ordenar catálogo">
+              <option value="destaque">Ordem recomendada</option>
+              <option value="az">Nome (A – Z)</option>
+              <option value="za">Nome (Z – A)</option>
+            </select>
+          </div>
+
+          <div class="category-tabs" id="categoryTabs" role="group" aria-label="Filtrar por categoria"></div>
+
+          <div class="olfactory-row" id="olfactoryChips" role="group" aria-label="Filtrar por família olfativa"></div>
+        </div>
+
+        <div class="catalog-status-bar">
+          <span id="catalogResultStatus">Carregando catálogo...</span>
+          <button type="button" class="reset-filters-link" id="resetFiltersBtn" hidden>Limpar todos os filtros</button>
+        </div>
+
+        <div class="products-grid" id="catalogGrid"></div>
+
+        <div class="catalog-empty" id="catalogEmptyState" hidden>
+          <h3>Nenhuma fragrância encontrada</h3>
+          <p id="catalogEmptyText">Não encontramos correspondências para os filtros selecionados. Tente limpar os filtros ou pergunte diretamente no WhatsApp.</p>
+          <div class="catalog-empty-actions">
+            <button type="button" class="btn btn-outline-dark" id="emptyResetBtn">Mostrar todo o catálogo</button>
+            <a href="#" id="emptyWhatsappBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Perguntar no WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="catalog-footer-action" id="catalogLoadMoreWrap">
+          <button type="button" class="btn btn-outline-dark" id="loadMoreBtn">Ver mais produtos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESSÊNCIA & COMO FUNCIONA -->
+    <section class="essence-section" id="essencia">
+      <div class="container essence-grid">
+        <div class="essence-media">
+          <img src="assets/editorial/atelier-craft.png" alt="Ateliê de perfumaria artesanal com essências, baunilha, bergamota, canela e madeira de cedro" loading="lazy">
+          <div class="essence-badge">
+            <strong>Atendimento Personalizado</strong>
+            <span>Consulte disponibilidade e valores direto com quem entende</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow eyebrow--light">Como Funciona</span>
+          <h2 class="section-title section-title--light">Da descoberta ao seu frasco em 3 passos simples</h2>
+          <p class="section-subtitle section-subtitle--light" style="margin-top: 0.75rem;">
+            Cada fragrância da MPN Perfumes é pensada para entregar presença, conforto e identidade. Monte sua seleção sem compromisso e receba atendimento rápido.
+          </p>
+
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Explore pelas famílias olfativas</h3>
+                <p>Compare perfumes masculinos, femininos, unissex, difusores e sabonetes pelos acordes que você mais gosta.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Adicione seus favoritos à Lista</h3>
+                <p>Clique em "+ Adicionar" nos itens de seu interesse para montar sua sacola de consulta personalizada.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Consulte valores no WhatsApp</h3>
+                <p>Envie a lista pronta com um clique e receba valores, sugestões de combinação e informações de entrega.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-gold" id="essenceOpenBagBtn">Abrir Minha Lista</button>
+            <a href="#" id="essenceWhatsappBtn" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Conversar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="legal-box">
+        <div class="legal-box-title">Aviso sobre Referência Olfativa</div>
+        <p id="footerLegalNotice"></p>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <a href="#topo" class="brand-mark">
+            <svg class="brand-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" stroke="#C9A45C" stroke-width="1.6"/>
+              <text x="32" y="39" text-anchor="middle" fill="#DFBE78" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-style="italic">mpn</text>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">MPN Perfumes</span>
+              <span class="brand-sub">Marcelo Pereira Nunes</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            Perfumes inspirados nacionais e importados, difusores de ambiente e sabonetes líquidos artesanais selecionados para marcar presença.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Navegação</h3>
+          <div class="footer-links">
+            <a href="#destaques">Escolhas em Destaque</a>
+            <button type="button" data-jump-category="masculino">Perfumes Masculinos</button>
+            <button type="button" data-jump-category="feminino">Perfumes Femininos</button>
+            <button type="button" data-jump-category="unissex">Perfumes Unissex</button>
+            <button type="button" data-jump-category="difusor">Difusores de Ambiente</button>
+            <button type="button" data-jump-category="sabonete">Sabonetes Líquidos</button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Atendimento</h3>
+          <div class="footer-links">
+            <a href="#" id="footerWhatsappLink" target="_blank" rel="noopener noreferrer">WhatsApp: (21) 96425-9508</a>
+            <button type="button" id="footerOpenBagBtn">Ver Minha Lista de Consulta</button>
+            <a href="#essencia">Como Funciona a Consulta</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footerCopyright"></span>
+        <span>Atendimento via WhatsApp • Catálogo Digital MPN</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACKDROP COMPARTILHADO -->
+  <div class="backdrop" id="uiBackdrop" aria-hidden="true"></div>
+
+  <!-- MODAL DE DETALHES DO PRODUTO -->
+  <div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="product-modal-panel" id="productModalPanel">
+      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Fechar detalhes do produto">✕</button>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- DRAWER DA SACOLA DE CONSULTA -->
+  <aside class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title" id="bagDrawerTitle">Minha Lista</h2>
+        <p class="drawer-subtitle" id="bagDrawerSubtitle">Nenhum item selecionado</p>
+      </div>
+      <button type="button" class="drawer-close" id="closeBagBtn" aria-label="Fechar lista de consulta">✕</button>
+    </div>
+
+    <div class="drawer-body" id="bagDrawerBody"></div>
+
+    <div class="drawer-footer" id="bagDrawerFooter" hidden>
+      <div>
+        <label for="bagNoteInput" class="bag-note-label">Observação ou dúvida (opcional)</label>
+        <textarea id="bagNoteInput" class="bag-note-input" placeholder="Ex.: Gostaria de saber valores e prazo de entrega para o bairro..."></textarea>
+      </div>
+      <a href="#" id="sendBagWhatsappBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
+        <span>Consultar Valores no WhatsApp</span>
+      </a>
+      <button type="button" class="drawer-clear-btn" id="clearBagBtn">Limpar toda a lista</button>
+    </div>
+  </aside>
+
+  <!-- MENU MOBILE DRAWER -->
+  <aside class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Menu de navegação" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="brand-name">MPN Perfumes</span>
+        <span class="drawer-subtitle" style="display:block;">Catálogo Oficial</span>
+      </div>
+      <button type="button" class="drawer-close" id="closeMobileMenuBtn" aria-label="Fechar menu">✕</button>
+    </div>
+
+    <div class="mobile-nav-list">
+      <a href="#topo" class="mobile-nav-link" data-close-mobile>Início</a>
+      <a href="#destaques" class="mobile-nav-link" data-close-mobile>Destaques</a>
+
+      <div>
+        <button type="button" class="mobile-accordion-btn" id="mobilePerfumesToggle" aria-expanded="false" aria-controls="mobilePerfumesSub">
+          <span>Perfumes</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 7.5L10 12.5L15 7.5"/>
+          </svg>
+        </button>
+        <div class="mobile-subnav" id="mobilePerfumesSub" hidden>
+          <button type="button" data-jump-category="masculino" data-close-mobile>Masculinos</button>
+          <button type="button" data-jump-category="feminino" data-close-mobile>Femininos</button>
+          <button type="button" data-jump-category="unissex" data-close-mobile>Unissex</button>
+          <button type="button" data-jump-category="perfume" data-close-mobile>Todos os Perfumes</button>
+        </div>
+      </div>
+
+      <button type="button" class="mobile-nav-link" data-jump-category="difusor" data-close-mobile>Difusores de Ambiente</button>
+      <button type="button" class="mobile-nav-link" data-jump-category="sabonete" data-close-mobile>Sabonete Líquido</button>
+      <a href="#essencia" class="mobile-nav-link" data-close-mobile>Como Funciona</a>
+    </div>
+
+    <div class="mobile-drawer-footer">
+      <a href="#" id="mobileWhatsappBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
+        <span>Falar no WhatsApp</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- BOTÃO FLUTUANTE -->
+  <button type="button" class="floating-bag-cta" id="floatingBagBtn" aria-label="Abrir lista de consulta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 8h12l-1 12H7L6 8z"/>
+      <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+    </svg>
+    <span id="floatingBagLabel">Minha Lista (0)</span>
+  </button>
+
+  <!-- TOAST DE FEEDBACK -->
+  <div class="toast" id="uiToast" role="status" aria-live="polite"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
