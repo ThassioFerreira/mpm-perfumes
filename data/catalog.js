@@ -19,7 +19,6 @@ window.MPN_CATALOG = {
     {
       "price":"R$100,00",
       "slug": "sauvage",
-      "price": "R$ 100,00",
       "category": "perfume",
       "categoryLabel": "Perfume Masculino",
       "gender": "masculino",
