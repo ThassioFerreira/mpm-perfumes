@@ -8,11 +8,17 @@ window.MPN_CATALOG = {
     "whatsappNumber": "5521964259508",
     "whatsappDisplay": "(21) 96425-9508",
     "legalNotice": "As imagens e referências de produtos de outras marcas apresentadas neste site são utilizadas apenas como referência olfativa e não possuem qualquer vínculo com a MPN Perfumes.",
-    "copyright": "© 2026 MPN Perfumes — Marlon Pereira. Todos os direitos reservados."
+    "copyright": "© 2026 MPN Perfumes — Marlon Pereira. Todos os direitos reservados.",
+    "defaultPrices": {
+      "perfume": "",
+      "difusor": "",
+      "sabonete": ""
+    }
   },
   "products": [
     {
       "slug": "sauvage",
+      "price": "R$ 100,00",
       "category": "perfume",
       "categoryLabel": "Perfume Masculino",
       "gender": "masculino",

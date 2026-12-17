@@ -26,6 +26,10 @@
     const isHighlightBadge =
       (product.highlights || []).includes("bestSellers") ||
       (product.highlights || []).includes("newArrivals");
+    const price = global.MPN_STATE.getProductPrice(product);
+    const priceHtml = price
+      ? `<div class="product-price">${escapeHtml(price)}</div>`
+      : "";
 
     return `
       <article class="product-card animate-in" data-slug="${escapeHtml(product.slug)}">
@@ -42,6 +46,7 @@
             ${escapeHtml(product.name)}
           </button>
           <p class="product-family">${escapeHtml(product.olfactoryFamily)}</p>
+          ${priceHtml}
           <div class="product-actions">
             <button type="button" class="btn-card-add ${isAdded ? "is-added" : ""}" data-add-bag="${escapeHtml(product.slug)}">
               ${isAdded ? "✓ Na Lista" : "+ Adicionar"}
@@ -190,6 +195,10 @@
     const inBag = isInBag(product.slug);
     const related = getRelatedProducts(product, 3);
     const waUrl = global.MPN_WHATSAPP.buildProductWhatsAppUrl(product);
+    const price = global.MPN_STATE.getProductPrice(product);
+    const priceHtml = price
+      ? `<div class="modal-price">${escapeHtml(price)}</div>`
+      : "";
 
     const tagsHtml = (product.olfactoryTags || [])
       .map((tag) => `<span class="meta-badge meta-badge--gold">${escapeHtml(tag)}</span>`)
@@ -224,6 +233,7 @@
           <span class="modal-brand">${escapeHtml(product.brand)}</span>
           <h2 class="modal-title" id="modalTitle">${escapeHtml(product.name)}</h2>
           <p class="modal-subtitle">${escapeHtml(product.subtitle || "")}</p>
+          ${priceHtml}
 
           <div class="modal-meta-pills">
             <span class="meta-badge">Apresentação: ${escapeHtml(product.size)}</span>
@@ -276,6 +286,7 @@
     const subtitleEl = document.getElementById("bagDrawerSubtitle");
     const bodyEl = document.getElementById("bagDrawerBody");
     const footerEl = document.getElementById("bagDrawerFooter");
+    const subtotalBox = document.getElementById("bagSubtotalBox");
     const sendBtn = document.getElementById("sendBagWhatsappBtn");
 
     if (headerCount) {
@@ -299,6 +310,7 @@
 
     if (items.length === 0) {
       footerEl.hidden = true;
+      if (subtotalBox) subtotalBox.hidden = true;
       bodyEl.innerHTML = `
         <div class="bag-empty">
           <span class="bag-empty-icon" aria-hidden="true">
@@ -315,12 +327,27 @@
       return;
     }
 
+    let subtotal = 0;
+    let pricedCount = 0;
+    let unpricedCount = 0;
+
     footerEl.hidden = false;
     bodyEl.innerHTML = `
       <div class="bag-list">
         ${items
-          .map(
-            ({ product, qty }) => `
+          .map(({ product, qty }) => {
+            const price = global.MPN_STATE.getProductPrice(product);
+            const numericPrice = global.MPN_STATE.parsePriceValue(price);
+            if (numericPrice !== null) {
+              subtotal += numericPrice * qty;
+              pricedCount += 1;
+            } else {
+              unpricedCount += 1;
+            }
+            const priceHtml = price
+              ? `<div class="bag-item-price">${escapeHtml(price)}</div>`
+              : "";
+            return `
               <div class="bag-item">
                 <div class="bag-item-thumb">
                   <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}">
@@ -328,6 +355,7 @@
                 <div>
                   <div class="bag-item-brand">${escapeHtml(product.brand)} • ${escapeHtml(product.size)}</div>
                   <div class="bag-item-name">${escapeHtml(product.name)}</div>
+                  ${priceHtml}
                   <div class="bag-item-controls">
                     <div class="qty-stepper" aria-label="Quantidade">
                       <button type="button" class="qty-btn" data-bag-dec="${escapeHtml(product.slug)}" aria-label="Diminuir quantidade">−</button>
@@ -338,11 +366,26 @@
                   </div>
                 </div>
               </div>
-            `
-          )
+            `;
+          })
           .join("")}
       </div>
     `;
+
+    if (subtotalBox) {
+      if (pricedCount > 0) {
+        const label =
+          unpricedCount > 0 ? "Subtotal (itens com valor)" : "Total estimado";
+        subtotalBox.hidden = false;
+        subtotalBox.innerHTML = `
+          <span class="bag-subtotal-label">${label}</span>
+          <strong class="bag-subtotal-value">${escapeHtml(global.MPN_STATE.formatCurrencyBRL(subtotal))}</strong>
+        `;
+      } else {
+        subtotalBox.hidden = true;
+        subtotalBox.innerHTML = "";
+      }
+    }
 
     if (sendBtn) {
       sendBtn.href = global.MPN_WHATSAPP.buildBagWhatsAppUrl(items, state.bagNote);

@@ -234,6 +234,48 @@
     );
   }
 
+  function formatCurrencyBRL(value) {
+    return Number(value).toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    });
+  }
+
+  function parsePriceValue(priceInput) {
+    if (typeof priceInput === "number" && Number.isFinite(priceInput)) {
+      return priceInput > 0 ? priceInput : null;
+    }
+    const raw = String(priceInput || "").trim();
+    if (!raw) return null;
+    const cleaned = raw.replace(/[^\d.,-]/g, "");
+    if (!cleaned) return null;
+    let normalized = cleaned;
+    if (cleaned.includes(",") && cleaned.includes(".")) {
+      normalized = cleaned.replace(/\./g, "").replace(",", ".");
+    } else if (cleaned.includes(",")) {
+      normalized = cleaned.replace(",", ".");
+    }
+    const parsed = Number.parseFloat(normalized);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+  }
+
+  function getProductPrice(product) {
+    if (!product) return "";
+    const defaultPrices = (config && config.defaultPrices) || {};
+    const raw =
+      product.price !== undefined && product.price !== null && String(product.price).trim() !== ""
+        ? product.price
+        : defaultPrices[product.category];
+    if (raw === undefined || raw === null) return "";
+    const str = String(raw).trim();
+    if (!str) return "";
+    const numeric = parsePriceValue(raw);
+    if (numeric !== null && /^(?:R\$)?\s*[\d.,]+$/i.test(str)) {
+      return formatCurrencyBRL(numeric);
+    }
+    return str;
+  }
+
   function resetFilters() {
     state.filters = {
       category: "todos",
@@ -265,5 +307,8 @@
     isInBag,
     hasActiveFilters,
     resetFilters,
+    getProductPrice,
+    parsePriceValue,
+    formatCurrencyBRL,
   };
 })(window);

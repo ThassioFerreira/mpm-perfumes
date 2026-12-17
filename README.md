@@ -27,4 +27,6 @@ Depois acesse `http://localhost:8080`.
 Todas as informações comerciais ficam centralizadas em `data/catalog.js`:
 - **Alterar WhatsApp ou textos institucionais:** edite o objeto `config` no topo de `data/catalog.js`.
 - **Adicionar ou editar um perfume/difusor/sabonete:** basta adicionar ou editar um objeto dentro do array `products` em `data/catalog.js` e colocar a imagem correspondente em `assets/perfumes/`.
-- **Caso decida exibir preços no futuro:** adicione um campo `"price": "R$ 99,90"` nos itens em `data/catalog.js` e exiba esse campo nos templates em `js/render.js`.
+- **Caso decida exibir preços:**
+  - Para **um produto específico**, adicione `"price": "R$ 100,00",` dentro do item em `data/catalog.js` (não esqueça da vírgula no final da linha!).
+  - Para definir um **preço padrão por categoria inteira** sem editar os 73 perfumes um por um, preencha `config.defaultPrices` no topo de `data/catalog.js` (`"perfume"`, `"difusor"`, `"sabonete"`). O valor de um item específico sempre sobrescreve o padrão da categoria.

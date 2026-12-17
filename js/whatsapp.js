@@ -22,15 +22,18 @@
 
   function buildProductWhatsAppUrl(product) {
     if (!product) return buildGeneralWhatsAppUrl();
+    const price = global.MPN_STATE && global.MPN_STATE.getProductPrice(product);
     const lines = [
       "Olá! Tenho interesse neste item do catálogo da MPN Perfumes:",
       "",
       `• *${product.name}* (${product.size})`,
       `• Categoria: ${product.categoryLabel}`,
       `• Referência: ${product.brand}`,
-      "",
-      "Poderia me informar os valores e a disponibilidade?",
     ];
+    if (price) {
+      lines.push(`• Valor exibido: ${price}`);
+    }
+    lines.push("", "Poderia me informar os valores e a disponibilidade?");
     return buildUrl(lines.join("\n"));
   }
 
@@ -44,11 +47,34 @@
       "",
     ];
 
+    let subtotal = 0;
+    let pricedCount = 0;
+    let unpricedCount = 0;
+
     bagItems.forEach(({ product, qty }, index) => {
+      const price = global.MPN_STATE && global.MPN_STATE.getProductPrice(product);
+      const numeric = global.MPN_STATE && global.MPN_STATE.parsePriceValue(price);
+      if (numeric !== null && numeric !== undefined) {
+        subtotal += numeric * qty;
+        pricedCount += 1;
+      } else {
+        unpricedCount += 1;
+      }
+      const priceSuffix = price ? ` — ${price}` : "";
       lines.push(
-        `${index + 1}. *${qty}x ${product.name}* (${product.size}) — ${product.brand}`
+        `${index + 1}. *${qty}x ${product.name}* (${product.size}) — ${product.brand}${priceSuffix}`
       );
     });
+
+    if (pricedCount > 0 && global.MPN_STATE) {
+      const totalStr = global.MPN_STATE.formatCurrencyBRL(subtotal);
+      lines.push(
+        "",
+        unpricedCount > 0
+          ? `Subtotal dos itens com valor: *${totalStr}* (+ itens sob consulta)`
+          : `Total estimado: *${totalStr}*`
+      );
+    }
 
     const trimmedNote = String(note || "").trim();
     if (trimmedNote) {
